@@ -10,6 +10,7 @@ using Rhino.Runtime;
 using Newtonsoft.Json.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
+using System.Windows.Forms.Design;
 
 
 namespace compute.geometry
@@ -181,6 +182,12 @@ namespace compute.geometry
             for (int i = 0; i < methodlist.Count; i++)
             {
                 string funcname = methodlist[i].Name;
+                if (funcname.Contains("merge", StringComparison.OrdinalIgnoreCase) &&
+                funcname.Contains("breps", StringComparison.OrdinalIgnoreCase))
+                    ;
+                if (funcname.Contains("join", StringComparison.OrdinalIgnoreCase) &&
+                funcname.Contains("breps", StringComparison.OrdinalIgnoreCase))
+                    ;
                 var overloads = new List<MethodInfo>();
                 overloads.Add(methodlist[i]);
                 for (int j = i + 1; j < methodlist.Count; j++)

@@ -247,12 +247,23 @@ namespace compute.geometry
 
     public class RhinoPostModule : ICarterModule
     {
+        public static EndPointFallBack fallback = new();
         public void AddRoutes(IEndpointRouteBuilder app)
         {
             foreach (var endpoint in GeometryEndPoint.AllEndPoints)
             {
                 app.MapPost(endpoint.PathURL, endpoint.Post);
             }
+            //app.MapFallback(fallback.FallbackPost);
+        }
+    }
+
+    public class EndPointFallBack
+    {
+        public async Task FallbackPost(HttpContext context)
+        {
+            ;
+            await context.Response.WriteAsync("");
         }
     }
 }
